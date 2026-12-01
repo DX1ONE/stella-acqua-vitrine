@@ -131,18 +131,17 @@ cerca de um terço dos objetos (recall 0,33). A faixa cinza cobre uma região re
 
 ## Dificuldades enfrentadas
 
-O que deu trabalho no caminho, e o que aprendemos com cada obstáculo.
+Os principais desafios foram de natureza geral, comuns a projetos que unem hardware, software e testes em ambiente real.
 
 | | |
 |---|---|
-| 🔭 **Lente quebrada** | A lente grande-angular de 120° quebrou e foi trocada por uma de ≈ 66° (≈ 55° na horizontal). Menos distorção e mais alcance, mas cobertura lateral menor: foi preciso refazer as contas de alcance e a região de interesse da imagem |
-| 🔌 **Conflito de pinos na placa** | Na primeira versão da placa da torre, os pinos fixos da câmera colidiam com o modem 4G, a bússola e o link com a outra ESP32. A placa foi redesenhada (v2.0) para caber tudo junto na ESP32-S3 |
-| 🌊 **Da base pública para a água real** | O modelo que ia melhor no benchmark público foi o pior nas fotos da piscina: a ordem dos modelos se inverteu. Datasets públicos não representam a nossa câmera nem a nossa água |
-| 📷 **O caminho da imagem na placa é outro** | A câmera na placa entrega imagens menores, mais escuras, mais ruidosas e mais quentes do que as fotos JPEG usadas para avaliar no computador. A cor também demora alguns segundos para estabilizar depois de ligar |
-| 🚨 **Falsos alarmes em água só** | Em água sem objetos, o modelo alarmou em 15% dos quadros no limiar padrão, e muito mais ao baixar o limiar. Isso custa bateria e dados 4G, porque cada alarme dispara uma captura em alta resolução |
-| 🐞 **Um bug de treino silencioso** | O espelhamento aleatório de imagens no treino não espelhava os rótulos, e passou despercebido por várias rodadas. Foi achado, corrigido e medido: corrigir melhorou o benchmark público, mas não a piscina |
-| 🗂️ **Dados** | A classe de resíduos orgânicos não tem nenhum exemplo; os objetos dos datasets públicos são, em geral, bem menores que os que vimos na piscina; poucas sessões de captura e uma delas com luz muito fraca |
-| 🔒 **Privacidade** | Algumas fotos da piscina mostravam pessoas. Foram recortadas e cobertas por faixa cinza antes de qualquer uso, mantendo o enquadramento original |
+| 🛡️ **Integridade dos componentes sensíveis** | Garantir que eletrônica, sensores, câmera e lentes se mantivessem íntegros ao longo de todo o ciclo de pesquisa, desenvolvimento e testes, em uma embarcação que lida com água, vibração e manuseio frequente. Uma lente quebrada, por exemplo, exigiu refazer premissas do projeto |
+| 🧪 **Do simulado ao real** | Implementar com exatidão, na vida real, o que foi simulado e planejado. O comportamento em simulação nem sempre se repete na água: sensores, iluminação, ruído e tempo de resposta mudam o resultado |
+| 🔗 **Integração entre subsistemas** | Fazer navegação, comunicação 4G, sensores e câmera conviverem no mesmo hardware, com limites de pinos, memória, energia e processamento. A primeira versão da placa não comportava tudo ao mesmo tempo e precisou ser redesenhada |
+| 🌊 **Dados públicos × cenário real** | Modelos que se saíram bem em benchmarks públicos nem sempre se saíram bem na nossa câmera e na nossa água. Representar bem o ambiente real exige dados do próprio ambiente |
+| 📏 **Métricas e validação** | Definir o que medir e como: uma métrica mal escolhida pode esconder problemas (por exemplo, falsos alarmes em água sem resíduos) ou exagerar resultados. Foi preciso separar benchmark isolado de desempenho em campo |
+| 🐞 **Erros silenciosos** | Falhas que não geram erro visível, como um detalhe de treinamento que passou despercebido por várias rodadas, exigem auditoria constante e documentação dos experimentos |
+| ⏳ **Tempo, recursos e acesso** | Prazo curto, treinamento em computador sem GPU e poucas janelas de teste em água limitaram o número de ciclos de experimento e de coleta de dados |
 
 ## Lacunas e propostas para trabalhos futuros
 
