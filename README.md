@@ -8,7 +8,7 @@
 
 <br>
 
-[🛶 O ASV](#o-asv) &nbsp;·&nbsp; [🧩 Por dentro](#por-dentro-do-asv) &nbsp;·&nbsp; [🌐 Site](#o-sistema-web) &nbsp;·&nbsp; [🧠 IA](#detecção-de-resíduos-por-câmera) &nbsp;·&nbsp; [👥 Equipe](#equipe)
+[🛶 O ASV](#o-asv) &nbsp;·&nbsp; [🧩 Por dentro](#por-dentro-do-asv) &nbsp;·&nbsp; [🌐 Site](#o-sistema-web) &nbsp;·&nbsp; [🧠 IA](#detecção-de-resíduos-por-câmera) &nbsp;·&nbsp; [🧱 Dificuldades](#dificuldades-enfrentadas) &nbsp;·&nbsp; [🔭 Futuro](#lacunas-e-propostas-para-trabalhos-futuros) &nbsp;·&nbsp; [👥 Equipe](#equipe)
 
 </div>
 
@@ -128,6 +128,37 @@ cerca de um terço dos objetos (recall 0,33). A faixa cinza cobre uma região re
 | 🌊 **Em andamento** | Ensaios em água: já foram realizados testes em piscina |
 | 🧪 **Em experimentos** | Detecção de resíduos por câmera, medida em benchmark isolado. Ainda não integra o firmware de produção: houve só testes isolados da câmera |
 | 🔭 **Trabalho futuro** | Teste e implementação completos da câmera em missões, com inferência em tempo real; testes em lago |
+
+## Dificuldades enfrentadas
+
+Os principais desafios foram de natureza geral, comuns a projetos que unem hardware, software e testes em ambiente real.
+
+| | |
+|---|---|
+| 🛡️ **Integridade dos componentes sensíveis** | Garantir que eletrônica, sensores, câmera e lentes se mantivessem íntegros ao longo de todo o ciclo de pesquisa, desenvolvimento e testes, em uma embarcação que lida com água, vibração e manuseio frequente. Uma lente quebrada, por exemplo, exigiu refazer premissas do projeto |
+| 🧪 **Do simulado ao real** | Implementar com exatidão, na vida real, o que foi simulado e planejado. O comportamento em simulação nem sempre se repete na água: sensores, iluminação, ruído e tempo de resposta mudam o resultado |
+| 🔗 **Integração entre subsistemas** | Fazer navegação, comunicação 4G, sensores e câmera conviverem no mesmo hardware, com limites de pinos, memória, energia e processamento. A primeira versão da placa não comportava tudo ao mesmo tempo e precisou ser redesenhada |
+| 🌊 **Dados públicos × cenário real** | Modelos que se saíram bem em benchmarks públicos nem sempre se saíram bem na nossa câmera e na nossa água. Representar bem o ambiente real exige dados do próprio ambiente |
+| 📏 **Métricas e validação** | Definir o que medir e como: uma métrica mal escolhida pode esconder problemas (por exemplo, falsos alarmes em água sem resíduos) ou exagerar resultados. Foi preciso separar benchmark isolado de desempenho em campo |
+| 🐞 **Erros silenciosos** | Falhas que não geram erro visível, como um detalhe de treinamento que passou despercebido por várias rodadas, exigem auditoria constante e documentação dos experimentos |
+| ⏳ **Tempo, recursos e acesso** | Prazo curto, treinamento em computador sem GPU e poucas janelas de teste em água limitaram o número de ciclos de experimento e de coleta de dados |
+
+## Lacunas e propostas para trabalhos futuros
+
+O que o projeto deixa em aberto e que poderia ser explorado em uma eventual continuidade, em ordem aproximada de prioridade.
+
+1. **Integrar a câmera ao firmware de produção.** A placa v2.0 foi desenhada para isso, mas só houve testes isolados. É preciso medir o sistema completo (câmera, Wi-Fi/MQTT, modem 4G e navegação ao mesmo tempo): quadros por segundo, memória e consumo de energia.
+2. **Fechar o laço entre visão e navegação.** O erro de guinada calculado a partir da posição do resíduo na imagem está projetado, mas não foi implementado nem testado em água.
+3. **Coletar dados no caminho real da câmera.** Mais sessões gravadas com o mesmo pipeline da placa, incluindo cenas só de água, objetos grandes, transparentes e flutuando de verdade, luz variada (sol, sombra, fim de tarde) e um conjunto de teste congelado para medir sem viés.
+4. **Reduzir falsos alarmes.** Votação entre quadros consecutivos (já simulada, mas não medida em vídeo real), limiar calibrado em campo e *hard negatives* (reflexos, espuma, glare). Reportar falsos alarmes por minuto, não só F1.
+5. **Controle de exposição e cor.** Um supervisor da câmera que estabilize o balanço de branco, evite subexposição e descarte quadros em transição.
+6. **Ajuste fino com dados reais.** Em testes exploratórios, poucas dezenas de fotos da piscina já elevaram bastante o recall em objetos novos. Falta repetir o protocolo com sessões inteiras retidas para validar de verdade.
+7. **Resíduos orgânicos e subtipos.** Dados de vegetação e galhos à deriva (distinguindo da vegetação enraizada na margem) e rótulo de subtipo (plástico, metal, vidro, papel...) para estatísticas por tipo de resíduo.
+8. **Alcance maior.** Entrada de 128 a 160 pixels para detectar objetos de 10 cm até ≈ 3 m, avaliando o custo em velocidade.
+9. **Testes em lago.** Água turva, marola e vegetação real do Lago Paranoá, ainda não testados.
+10. **Energia e metas revisadas.** Medir a potência do subsistema de visão com o sensor INA226 e fixar metas por objeto, por condição e em falsos alarmes por minuto.
+
+> ⚠️ Os números deste repositório vêm de benchmarks isolados e de uma única sessão exploratória em piscina (58 fotos, 7 objetos). Eles indicam o que funciona e o que falta, mas **não** são métricas de desempenho em campo.
 
 ## Equipe
 
